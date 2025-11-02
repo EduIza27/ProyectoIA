@@ -1,0 +1,68 @@
+/* Asegura altura y reset */
+html, body, #root { height: 100%; }
+body { margin: 0; background: #0f172a; color: #f9fafb; }
+
+/* Centrado absoluto del bloque principal */
+.page {
+  min-height: 100%;
+  display: grid;
+  place-items: center;       /* centra horizontal + vertical */
+  padding: 2rem;             /* respiración lateral en pantallas pequeñas */
+}
+
+/* La “tarjeta grande” */
+.shell {
+  width: min(1100px, 92vw);  /* limitado y responsive */
+  background: #1e293b;
+  border-radius: 12px;
+  padding: 32px;
+  box-shadow: 0 12px 36px rgba(0,0,0,0.45);
+  display: grid;
+  gap: 16px;
+}
+
+/* Layout interno */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 20px;
+}
+
+/* Tarjetas internas */
+.card {
+  background: #0b1220;
+  border: 1px solid #2b3a52;
+  border-radius: 10px;
+  padding: 20px;
+}
+
+/* Inputs y botones coherentes con el tema */
+input, select {
+  background: #0f172a;
+  color: #f9fafb;
+  border: 1px solid #334155;
+  border-radius: 8px;
+  padding: 8px;
+}
+button {
+  background: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 16px;
+  cursor: pointer;
+}
+button:hover { background: #1e40af; }
+
+/* Responsive: una columna en móviles */
+@media (max-width: 900px) {
+  .grid { grid-template-columns: 1fr; }
+}
